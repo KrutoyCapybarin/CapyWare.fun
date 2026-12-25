@@ -1429,5 +1429,36 @@ CapyWare.exe --open myscript.lua   # opens the script in the editor</code></pre>
   </div>
 </footer>
 
+<!-- Discord invite is loaded from pastebin so it can be updated without touching index.html.
+     Source: https://pastebin.com/8JSctRYR — put the new invite code or a full discord.gg link there.
+     The hardcoded discord.gg/5yWhF8XxN links act as the fallback if the fetch fails. -->
+<script>
+  (function () {
+    var PASTEBIN_ID = "8JSctRYR";
+
+    function extractInvite(text) {
+      text = (text || "").trim();
+      var m = text.match(/discord\.(?:gg|com)\/(?:invite\/)?([A-Za-z0-9_-]+)/i);
+      if (m) return m[1];
+      if (/^[A-Za-z0-9_-]{2,32}$/.test(text)) return text; // bare invite code
+      return null;
+    }
+
+    function apply(code) {
+      document.querySelectorAll('a[href*="discord.gg/"]').forEach(function (a) {
+        a.href = "https://discord.gg/" + code;
+      });
+    }
+
+    fetch("https://pastebin.com/raw/" + PASTEBIN_ID, { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
+      .then(function (text) {
+        var code = extractInvite(text);
+        if (code) apply(code);
+      })
+      .catch(function () { /* fetch/CORS failed — keep the hardcoded invite links */ });
+  })();
+</script>
+
 </body>
 </html>
